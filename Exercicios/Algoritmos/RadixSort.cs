@@ -6,11 +6,8 @@ class  Radixsort
     {
         for (int i = 0; i < vetor.Length; i++)
         {
-            for (int j = i; j < i; j++)
-
-            {
-                if ( v)
-            }
+            
         }
     }
 }
+
