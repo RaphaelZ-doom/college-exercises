@@ -101,7 +101,7 @@ class ArvoreBinaria
 
     }
 
-    public void ImprimirEmOrdem ()
+    public void ImprimirEmOrdem()
     {
         ImprimirRecursivo(Raiz);
     }
@@ -109,7 +109,7 @@ class ArvoreBinaria
     private void ImprimirRecursivo(No? atual)
     {
         if (atual == null)
-        return;
+            return;
         else
         {
             ImprimirRecursivo(atual.ponteiroEsquerdo);
@@ -119,8 +119,76 @@ class ArvoreBinaria
     }
 
 
-    public void RemoverNó (int valor)
+    public void RemoverNó(int valor)
     {
-        
+        No? atual = Raiz;
+        No? pai = null;
+
+        while (atual != null)
+        {
+            if (atual.valor == valor)
+                break;
+            if (valor > atual.valor)
+            {
+                pai = atual;
+                atual = atual.ponteiroDireito;
+
+            }
+
+            else
+            {
+                pai = atual;
+                atual = atual.ponteiroEsquerdo;
+            }
+
+
+        }
+        if (atual == null) { return; }
+
+        if (atual.ponteiroEsquerdo == null || atual.ponteiroDireito == null)
+        {
+            No? substituto;
+            if (atual.ponteiroEsquerdo != null)
+
+                substituto = atual.ponteiroEsquerdo;
+
+
+            else
+                substituto = atual.ponteiroDireito;
+
+
+            if (pai == null)
+            {
+                Raiz = substituto;
+            }
+            else if (pai.ponteiroEsquerdo == atual)
+            {
+                pai.ponteiroEsquerdo = substituto;
+            }
+            else
+            {
+                pai.ponteiroDireito = substituto;
+            }
+        }
+        else
+        {
+            No? PaiSucessor = atual;
+            No? Sucessor = atual.ponteiroDireito;
+
+            while (Sucessor.ponteiroEsquerdo != null)
+            {
+                PaiSucessor = Sucessor;
+                Sucessor = Sucessor.ponteiroEsquerdo;
+
+            }
+            atual.valor = Sucessor.valor;
+
+            if (PaiSucessor == atual)
+                PaiSucessor.ponteiroDireito = Sucessor.ponteiroDireito;
+            else
+                PaiSucessor.ponteiroEsquerdo = Sucessor.ponteiroDireito;
+
+        }
     }
+
 }
